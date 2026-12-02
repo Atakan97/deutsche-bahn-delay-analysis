@@ -4,6 +4,7 @@
   Creates a unique list of train routes, identified by the combination of
   line_name (e.g. "ICE 123") and train_type (e.g. "ICE")
 */
+{{ config(materialized='incremental', unique_key='route_id') }}
 
 with distinct_routes as (
     select distinct
